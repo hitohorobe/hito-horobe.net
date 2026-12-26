@@ -7,9 +7,8 @@ const articles = (await getArticles()).slice(0, 5);
 ---
 
 <aside class="sidebar" data-pagefind-ignore>
-    <div class="banner">
-        <a href="/profile"><img src="/banner/banner-200x40.png" width="200" height="40" alt="hito-horobe.net"></a>
-        <a href="/profile" class="profile_link">プロフィール・リンク集</a>
+    <div class="profile_link">
+        <a href="/profile">プロフィール・リンク集</a>
     </div>
     <hr>
     <h3>検索</h3>
@@ -119,19 +118,9 @@ const articles = (await getArticles()).slice(0, 5);
         align-items: center;
         justify-content: space-around;
     }
-    .sidebar .banner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin: 0.5rem;
-    }
-    .sidebar .banner img {
-        max-width: 100%;
-        height: auto;
-    }
-    .sidebar .banner .profile_link {
-        margin-top: 0.5rem;
-        font-size: 0.875rem;
+    .sidebar .profile_link {
+        margin: 0.75rem;
+        text-align: center;
         text-decoration: underline;
     }
     .sidebar .icon_list img {
