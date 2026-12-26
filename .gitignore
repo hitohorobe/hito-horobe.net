@@ -2,7 +2,7 @@
 dist/
 
 # synced articles content repo (scripts/sync-content.mjs)
-content/
+content
 
 # link preview (OGP) fetch cache (src/libs/link-preview.ts)
 .cache/
