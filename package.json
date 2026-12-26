@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "migrate-from-microcms": "node scripts/migrate-from-microcms/index.mjs",
-    "fix-amazon-affiliate-links": "node scripts/fix-amazon-affiliate-links.mjs"
+    "fix-amazon-affiliate-links": "node scripts/fix-amazon-affiliate-links.mjs",
+    "generate-banner": "node scripts/generate-banner.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -30,6 +31,7 @@
     "@types/node": "^26.6.12",
     "@types/turndown": "^5.0.6",
     "microcms-js-sdk": "^3.6.0",
+    "sharp": "^0.35.6",
     "turndown": "^7.2.5",
     "yaml": "^2.9.1"
   },
