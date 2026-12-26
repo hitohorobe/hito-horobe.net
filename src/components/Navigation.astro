@@ -7,6 +7,10 @@ const articles = (await getArticles()).slice(0, 5);
 ---
 
 <aside class="sidebar" data-pagefind-ignore>
+    <div class="banner">
+        <a href="/profile"><img src="/banner/banner-200x40.png" width="200" height="40" alt="hito-horobe.net"></a>
+        <a href="/profile" class="profile_link">プロフィール・リンク集</a>
+    </div>
     <hr>
     <h3>検索</h3>
     <Searchbar />
@@ -49,10 +53,6 @@ const articles = (await getArticles()).slice(0, 5);
         <a href=`/rss.xml`><img src="/rss.png"></a>
         <a href=`https://twitter.com/hito_horobe2`><img src="/twitter.png"></a>
         <a href=`https://github.com/hitohorobe`><img src="/github.svg"></a>
-    </div>
-    <div class="banner">
-        <a href="/profile"><img src="/banner/banner-200x40.png" width="200" height="40" alt="hito-horobe.net"></a>
-        <a href="/profile" class="profile_link">プロフィール・リンク集</a>
     </div>
     </aside>
 
