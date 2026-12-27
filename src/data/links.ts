@@ -11,7 +11,7 @@ export type MutualLink = {
   // サイト名(バナーのalt、バナーが無い場合のテキストにも使う)
   name: string;
   url: string;
-  // バナー画像。public/banner/links/ に保存したものは "/banner/links/xxx.png" のように書く
+  // バナー画像のURL。相手サイトがリンク用コードを提供している場合はそれに合わせる
   banner?: string;
   bannerWidth?: number;
   bannerHeight?: number;
@@ -35,7 +35,14 @@ export const socialLinks: SocialLink[] = [
 ];
 
 // 相互リンク先。追加する場合はここに追記する
-export const mutualLinks: MutualLink[] = [];
+export const mutualLinks: MutualLink[] = [
+  // 相手サイト提供のリンク用コードに準拠(直リンク)
+  {
+    name: "物置",
+    url: "https://realsynanthrop.com/",
+    banner: "https://realsynanthrop.com/wp-content/uploads/2026/07/site_banner.png",
+  },
+];
 
 // 自サイトのバナー(リンクしてもらう側に配布するもの)
 export const ownBanners = [
