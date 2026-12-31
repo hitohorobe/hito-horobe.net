@@ -67,6 +67,16 @@ const isValidImageUrl = (value: unknown): value is string => {
   }
 };
 
+// Amazonの商品ページのog:imageは、商品画像の周囲に大きな余白を足した横長画像
+// (…/images/I/<ID>.jpg_BO30,…_SR1910,1000,…_.jpg)で、カード内で商品が小さく見える。
+// 加工指定を外し、余白のない長辺1000pxの画像URLに置き換える。
+// 該当しないURL(Prime Video等の画像や他サイト)はそのまま返す。
+const AMAZON_PADDED_IMAGE_RE =
+  /^(https:\/\/m\.media-amazon\.com\/images\/I\/[^/.]+)\.(jpg|png)_[^/]*_SR\d+,\d+,[^/]*$/;
+
+const removeAmazonImagePadding = (image: string | undefined) =>
+  image?.replace(AMAZON_PADDED_IMAGE_RE, "$1._SL1000_.$2");
+
 // AmazonなどはUser-Agentによって返すHTMLを変える(ボット判定)。
 // 通常のUAだとog:imageタグ自体が無いページが返り、open-graph-scraperの
 // フォールバック(ページ内のimgタグを片っ端から拾う)が働いて無関係な
@@ -115,7 +125,8 @@ export const getLinkPreview = async (url: string): Promise<LinkPreview | null> =
   if (existsSync(cachePath)) {
     try {
       const cached = JSON.parse(await readFile(cachePath, "utf-8"));
-      return cached;
+      // キャッシュには取得した値をそのまま保存し、読み出し時に変換する(既存キャッシュにも効かせるため)。
+      return { ...cached, image: removeAmazonImagePadding(cached.image) };
     } catch {
       // 壊れたキャッシュは無視して再取得する
     }
@@ -148,5 +159,5 @@ export const getLinkPreview = async (url: string): Promise<LinkPreview | null> =
     // キャッシュ書き込み失敗はビルドを止めるほどの問題ではないので無視する
   }
 
-  return preview;
+  return { ...preview, image: removeAmazonImagePadding(preview.image) };
 };
