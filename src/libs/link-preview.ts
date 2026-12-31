@@ -15,7 +15,10 @@ export type LinkPreview = {
 // Astroのビルドパイプライン中では import.meta.url ベースの相対パス解決が
 // (Viteによるバンドル/コピーの影響で) 想定通りにならないため、
 // npm scriptsから実行される前提でprocess.cwd()(プロジェクトルート)を使う。
-const CACHE_DIR = path.join(process.cwd(), ".cache", "link-preview");
+//
+// 保存先は記事リポジトリ内で、記事と一緒にコミットする。本番(Netlify)のビルドサーバーからの
+// アクセスを拒否するサイト(楽天・ツクモ等)があるため、ローカルで取得した結果を本番でも使う。
+const CACHE_DIR = path.join(process.cwd(), "content", "link-previews");
 const TIMEOUT_SECONDS = 8;
 const RETRY_DELAY_MS = 1500;
 
@@ -117,7 +120,7 @@ async function fetchOgResult(url: string) {
 
 // URLのOGP情報を取得する。取得できない/失敗した場合はnullを返す(呼び出し側で
 // プレーンリンクにフォールバックさせ、ビルド全体を失敗させない)。
-// ビルドのたびに同じURLへ再アクセスしないよう、成功結果は.cache/link-preview/に保存する
+// ビルドのたびに同じURLへ再アクセスしないよう、成功結果はcontent/link-previews/に保存する
 // (一時的な失敗を将来のビルドに引きずらないよう、失敗時はキャッシュに書き込まない)。
 export const getLinkPreview = async (url: string): Promise<LinkPreview | null> => {
   const cachePath = cachePathFor(url);
@@ -154,7 +157,7 @@ export const getLinkPreview = async (url: string): Promise<LinkPreview | null> =
 
   try {
     await mkdir(CACHE_DIR, { recursive: true });
-    await writeFile(cachePath, JSON.stringify(preview));
+    await writeFile(cachePath, `${JSON.stringify(preview, null, 2)}\n`);
   } catch {
     // キャッシュ書き込み失敗はビルドを止めるほどの問題ではないので無視する
   }

@@ -4,7 +4,7 @@ dist/
 # synced articles content repo (scripts/sync-content.mjs)
 content
 
-# link preview (OGP) fetch cache (src/libs/link-preview.ts)
+# old link preview (OGP) fetch cache (now in content/link-previews)
 .cache/
 # generated types
 .astro/

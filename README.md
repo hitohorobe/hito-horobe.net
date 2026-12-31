@@ -14,6 +14,8 @@ CONTENT_LOCAL_PATH=../hito-horobe-articles
 
 ## URL埋め込み(リンクカード)
 
-記事本文中の単独行のURLは、ビルド時にOGP情報を取得してリンクカード表示になります(`src/plugins/remark-link-card.mjs`, `src/components/LinkCard.astro`)。取得結果は `.cache/link-preview/` にキャッシュされ、2回目以降のビルドは高速化されます。
+記事本文中の単独行のURLは、ビルド時にOGP情報を取得してリンクカード表示になります(`src/plugins/remark-link-card.mjs`, `src/components/LinkCard.astro`)。取得結果は記事リポジトリの `link-previews/` にJSONで保存され、2回目以降は保存済みの内容を使います。
+
+楽天やツクモのように、本番(Netlify)のビルドサーバーからは取得できないサイトがあります。新しいリンクを貼ったら `npm run dev` で記事を一度表示し、生成されたJSONを記事と一緒にコミットしてください。タイトルや画像を取り直したいときは、該当するJSONを削除して再度表示します。
 
 microCMSからの移行ツールは `scripts/migrate-from-microcms/` にあります(`npm run migrate-from-microcms -- --target <path>`)。
